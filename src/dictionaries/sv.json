@@ -1,9 +1,9 @@
 {
   "nav": {
-    "home": "HOME",
-    "about": "ABOUT ME",
-    "projects": "PROJECTS",
-    "contact": "CONTACT",
+    "home": "HEM",
+    "about": "OM MIG",
+    "projects": "PROJEKT",
+    "contact": "KONTAKT",
     "toggleMenu": "Öppna meny",
     "homeAria": "Kalid Muhumed startsida",
     "primaryAria": "Huvudmeny",
@@ -11,15 +11,15 @@
   },
   "hero": {
     "name": "Kalid Muhumed",
-    "titleLine1": "Computer Engineer &",
-    "titleLine2": "Fullstack Automation",
+    "titleLine1": "Dataingenjör &",
+    "titleLine2": "fullstack-utvecklare",
     "intro": "Jag är dataingenjör och fullstack-utvecklare som bygger moderna webbapplikationer, smarta automationer och AI-drivna flöden som effektiviserar verksamheter.",
     "cta": "Kontakta mig",
     "portraitAlt": "Porträtt av Kalid Muhumed"
   },
   "about": {
-    "eyebrow": "About me",
-    "title": "Bakgrund, utbildning & skills",
+    "eyebrow": "Om mig",
+    "title": "Bakgrund, utbildning & färdigheter",
     "backgroundTitle": "Bakgrund",
     "paragraphs": [
       "Jag heter Kalid Muhumed och är dataingenjör och fullstack-utvecklare. Mitt huvudfokus ligger på att bygga moderna webbapplikationer från grunden, där genomtänkt design och skalbar systemarkitektur möter smart automation.",
@@ -81,8 +81,8 @@
     }
   },
   "contact": {
-    "eyebrow": "Contact",
-    "title": "Let's connect",
+    "eyebrow": "Kontakt",
+    "title": "Hör av dig",
     "intro": "Har du ett projekt, en automationsidé eller bara en fråga? Skicka ett meddelande, eller nå mig direkt via e-post och sociala länkar.",
     "name": "Namn",
     "namePlaceholder": "Ditt namn",
@@ -116,11 +116,11 @@
     "aria": "Verktyg och plattformar"
   },
   "footer": {
-    "home": "Home",
-    "about": "About",
-    "projects": "Projects",
-    "contact": "Contact",
-    "tagline": "© {year} Kalid Muhumed. Fullstack & Automation.",
+    "home": "Hem",
+    "about": "Om mig",
+    "projects": "Projekt",
+    "contact": "Kontakt",
+    "tagline": "© {year} Kalid Muhumed. Dataingenjör & fullstack-utvecklare.",
     "aria": "Sidfot"
   },
   "language": {

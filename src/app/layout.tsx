@@ -29,9 +29,9 @@ const poppins = Poppins({
   weight: ["500", "600", "700"],
 });
 
-const siteTitle = "Kalid Muhumed | Fullstack Developer & Automation";
+const siteTitle = "Kalid Muhumed | Computer Engineer & Fullstack Developer";
 const siteDescription =
-  "Portfolio for Kalid Muhumed, fullstack developer focused on automation, clean interfaces, and reliable systems.";
+  "Portfolio for Kalid Muhumed, computer engineer and fullstack developer focused on automation, clean interfaces, and reliable systems.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.kalidmuhumed.se"),
@@ -76,7 +76,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <LanguageProvider>
           <Navbar />
           <main className="flex-1">{children}</main>
-          <Footer />
+          {/* Pages are built at deploy time, so this is the year of the last deploy. */}
+          <Footer year={new Date().getFullYear()} />
         </LanguageProvider>
       </body>
     </html>

@@ -1,10 +1,11 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
-import sv from "@/dictionaries/sv.json";
+import en from "@/dictionaries/en.json";
 
 // The picture shown when a link to the site is shared. Built once at build time.
-export const alt = "Kalid Muhumed, Computer Engineer & Fullstack Automation";
+// English, like the page title, since the link is often shared outside Sweden.
+export const alt = "Kalid Muhumed, Computer Engineer & Fullstack Developer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -39,12 +40,12 @@ export default async function OpengraphImage() {
             KALIDMUHUMED.SE
           </div>
           <div style={{ marginTop: 20, fontSize: 76, fontWeight: 700 }}>
-            {sv.hero.name}
+            {en.hero.name}
           </div>
           <div style={{ marginTop: 16, fontSize: 38, color: "#a39e93" }}>
-            {sv.hero.titleLine1}
+            {en.hero.titleLine1}
           </div>
-          <div style={{ fontSize: 38, color: "#a39e93" }}>{sv.hero.titleLine2}</div>
+          <div style={{ fontSize: 38, color: "#a39e93" }}>{en.hero.titleLine2}</div>
         </div>
       </div>
     ),
