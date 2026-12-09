@@ -4,15 +4,16 @@ import {
   createContext,
   useCallback,
   useContext,
-  useEffect,
+  useLayoutEffect,
   useMemo,
-  useState,
+  useSyncExternalStore,
   type ReactNode,
 } from "react";
 import {
   defaultLocale,
   dictionaries,
   isLocale,
+  LOCALE_PENDING_ATTRIBUTE,
   LOCALE_STORAGE_KEY,
   type Dictionary,
   type Locale,
@@ -26,24 +27,53 @@ type LanguageContextValue = {
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
-export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>(defaultLocale);
+// The chosen language lives in localStorage. React reads it as an outside store:
+// the server and hydration use the default, then the browser value takes over.
+const listeners = new Set<() => void>();
 
-  useEffect(() => {
+function readStoredLocale(): Locale {
+  try {
     const stored = window.localStorage.getItem(LOCALE_STORAGE_KEY);
-    if (stored && isLocale(stored)) {
-      setLocaleState(stored);
-    }
-  }, []);
+    return stored && isLocale(stored) ? stored : defaultLocale;
+  } catch {
+    return defaultLocale;
+  }
+}
 
-  useEffect(() => {
-    document.documentElement.lang = locale;
-    window.localStorage.setItem(LOCALE_STORAGE_KEY, locale);
+function subscribe(onChange: () => void) {
+  listeners.add(onChange);
+  const onStorage = (event: StorageEvent) => {
+    if (event.key === LOCALE_STORAGE_KEY) onChange();
+  };
+  window.addEventListener("storage", onStorage);
+  return () => {
+    listeners.delete(onChange);
+    window.removeEventListener("storage", onStorage);
+  };
+}
+
+function storeLocale(next: Locale) {
+  try {
+    window.localStorage.setItem(LOCALE_STORAGE_KEY, next);
+  } catch {
+    // Storage can be blocked; the choice then lasts until the page reloads.
+  }
+  listeners.forEach((listener) => listener());
+}
+
+export function LanguageProvider({ children }: { children: ReactNode }) {
+  const locale = useSyncExternalStore(subscribe, readStoredLocale, () => defaultLocale);
+
+  // The inline script in the root layout hides the page when a stored language
+  // differs from the default. Show it again once that language is on screen,
+  // before the browser paints, so the default language never flashes.
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    root.lang = locale;
+    if (locale === readStoredLocale()) root.removeAttribute(LOCALE_PENDING_ATTRIBUTE);
   }, [locale]);
 
-  const setLocale = useCallback((next: Locale) => {
-    setLocaleState(next);
-  }, []);
+  const setLocale = useCallback((next: Locale) => storeLocale(next), []);
 
   const value = useMemo<LanguageContextValue>(
     () => ({

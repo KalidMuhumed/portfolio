@@ -33,37 +33,13 @@ export function Projects() {
   const { projects } = useDictionary();
   const architectureRef = useRef<HTMLDivElement>(null);
   const [showArchitecture, setShowArchitecture] = useState(false);
-  const [architectureSession, setArchitectureSession] = useState(0);
 
-  const openArchitecture = () => {
-    setShowArchitecture(true);
-    setArchitectureSession((session) => session + 1);
-  };
-
-  // The diagram scrolls into view, closes after 10 s or on a click outside it.
+  // The button opens and closes the diagram; it stays open until the visitor closes it.
   useEffect(() => {
-    if (!showArchitecture) return;
-
-    architectureRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-
-    const closeTimer = window.setTimeout(() => {
-      setShowArchitecture(false);
-    }, 10000);
-
-    const onPointerDown = (event: PointerEvent) => {
-      const target = event.target;
-      if (!(target instanceof Node)) return;
-      if (architectureRef.current?.contains(target)) return;
-      if (target instanceof Element && target.closest("[data-architecture-toggle]")) return;
-      setShowArchitecture(false);
-    };
-
-    document.addEventListener("pointerdown", onPointerDown);
-    return () => {
-      window.clearTimeout(closeTimer);
-      document.removeEventListener("pointerdown", onPointerDown);
-    };
-  }, [showArchitecture, architectureSession]);
+    if (showArchitecture) {
+      architectureRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }, [showArchitecture]);
 
   return (
     <section
@@ -120,9 +96,8 @@ export function Projects() {
                   <button
                     type="button"
                     className={`${buttonClassName} ${showArchitecture ? "border-accent text-accent" : idleClassName}`}
-                    data-architecture-toggle=""
                     aria-expanded={showArchitecture}
-                    onClick={openArchitecture}
+                    onClick={() => setShowArchitecture((open) => !open)}
                   >
                     <Boxes size={14} strokeWidth={1.75} className="shrink-0" />
                     {projects.architecture}
