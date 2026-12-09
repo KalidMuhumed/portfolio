@@ -3,7 +3,7 @@
 import { Mail, Menu, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import type { SVGProps } from "react";
+import { useRef, type SVGProps } from "react";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { useDictionary } from "@/i18n/LanguageProvider";
 
@@ -72,6 +72,11 @@ const socialLinks = [
 
 export function Navbar() {
   const { nav } = useDictionary();
+  const mobileMenuRef = useRef<HTMLDetailsElement>(null);
+  // The navbar stays mounted across pages, so the menu must close itself on a tap.
+  const closeMobileMenu = () => {
+    if (mobileMenuRef.current) mobileMenuRef.current.open = false;
+  };
 
   const navLinks = [
     { href: "/about", label: nav.about },
@@ -130,7 +135,7 @@ export function Navbar() {
             ))}
           </div>
 
-          <details className="group md:hidden">
+          <details ref={mobileMenuRef} className="group md:hidden">
             <summary
               className="flex list-none cursor-pointer items-center justify-center text-muted transition-colors hover:text-accent group-open:text-accent [&::-webkit-details-marker]:hidden"
               aria-label={nav.toggleMenu}
@@ -149,6 +154,7 @@ export function Navbar() {
                     <li key={link.href}>
                       <Link
                         href={link.href}
+                        onClick={closeMobileMenu}
                         className="text-sm font-medium tracking-[0.14em] text-muted transition-colors hover:text-accent"
                       >
                         {link.label}
@@ -165,6 +171,7 @@ export function Navbar() {
                     target={href.startsWith("mailto:") ? undefined : "_blank"}
                     rel={href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
                     aria-label={label}
+                    onClick={closeMobileMenu}
                     className="text-muted transition-colors hover:text-accent"
                   >
                     <Icon size={18} strokeWidth={1.75} />

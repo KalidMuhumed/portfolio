@@ -63,6 +63,11 @@ html {
 
 }
 
+/* Hidden only while a stored language is applied (see localeBootScript). */
+html[data-locale-pending] body {
+  visibility: hidden;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
