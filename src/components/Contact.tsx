@@ -108,6 +108,15 @@ export function Contact() {
     event.preventDefault();
     if (status === "sending") return;
 
+    // Honeypot: people never see this box, so only a bot ticks it. Show the
+    // normal thank-you and send nothing, so the bot learns nothing.
+    const honeypot = event.currentTarget.elements.namedItem("botcheck");
+    if (honeypot instanceof HTMLInputElement && honeypot.checked) {
+      setStatus("success");
+      setFeedback(contact.success);
+      return;
+    }
+
     const trimmedName = name.trim();
     const trimmedEmail = email.trim();
     const trimmedMessage = message.trim();
@@ -148,7 +157,7 @@ export function Contact() {
       name: trimmedName,
       email: trimmedEmail,
       message: trimmedMessage,
-      subject: "Nytt meddelande fran portfolion",
+      subject: "Nytt meddelande från portfolion",
       from_name: "Portfolio Contact",
       botcheck: false,
     };
@@ -166,14 +175,6 @@ export function Contact() {
       const data = (await response.json()) as Web3FormsResponse;
 
       if (!response.ok || !data.success) {
-        console.log("Web3Forms error response:", data);
-        console.log("Web3Forms HTTP status:", response.status);
-        console.log(
-          "Web3Forms access_key present:",
-          Boolean(WEB3FORMS_ACCESS_KEY),
-          "length:",
-          WEB3FORMS_ACCESS_KEY.length,
-        );
         setStatus("error");
         setFeedback(contact.errorSend);
         return;
@@ -188,8 +189,7 @@ export function Contact() {
       setName("");
       setEmail("");
       setMessage("");
-    } catch (error) {
-      console.log("Web3Forms network/parse error:", error);
+    } catch {
       setStatus("error");
       setFeedback(contact.errorSend);
     }
@@ -239,7 +239,14 @@ export function Contact() {
           noValidate
           className="rounded-[12px] border border-border bg-card p-6 sm:p-8"
         >
-          <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" />
+          <input
+            type="checkbox"
+            name="botcheck"
+            className="hidden"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+          />
           <div className="space-y-5">
             <div>
               <label
