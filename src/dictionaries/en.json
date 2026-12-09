@@ -12,7 +12,7 @@
   "hero": {
     "name": "Kalid Muhumed",
     "titleLine1": "Computer Engineer &",
-    "titleLine2": "Fullstack Automation",
+    "titleLine2": "Fullstack Developer",
     "intro": "I'm a computer engineer and fullstack developer building modern web applications, smart automations, and AI-driven flows that make businesses more efficient.",
     "cta": "Contact me",
     "portraitAlt": "Portrait of Kalid Muhumed"
@@ -120,7 +120,7 @@
     "about": "About",
     "projects": "Projects",
     "contact": "Contact",
-    "tagline": "© {year} Kalid Muhumed. Fullstack & Automation.",
+    "tagline": "© {year} Kalid Muhumed. Computer Engineer & Fullstack Developer.",
     "aria": "Footer"
   },
   "language": {

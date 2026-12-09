@@ -1,6 +1,6 @@
 # Kalid Muhumed — Portfolio
 
-Computer Engineer & Fullstack Automation.
+Computer Engineer & Fullstack Developer.
 
 **Live:** [kalidmuhumed.se](https://www.kalidmuhumed.se)
 
