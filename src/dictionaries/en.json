@@ -27,6 +27,12 @@
       "In my projects I connect systems and build automated flows that move data reliably in the background. I work agile from sketch and prototype to production. Always simple for the user and solid under the hood."
     ],
     "educationTitle": "Education & competence areas",
+    "school": {
+      "name": "University West, Sweden",
+      "program": "Computer Engineering",
+      "years": "2022–2027",
+      "status": "Degree expected in early 2027"
+    },
     "education": [
       {
         "title": "Computer engineering & system architecture",

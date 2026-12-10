@@ -27,6 +27,12 @@
       "I mina projekt kopplar jag samman system och bygger automatiserade flöden som flyttar data pålitligt i bakgrunden. Jag arbetar agilt från skiss och prototyp till webbapp i produktion. Alltid enkelt för användaren och robust under huven."
     ],
     "educationTitle": "Utbildning & kompetensområden",
+    "school": {
+      "name": "Högskolan Väst",
+      "program": "Datateknik",
+      "years": "2022–2027",
+      "status": "Examen beräknas i början av 2027"
+    },
     "education": [
       {
         "title": "Dataingenjör & systemarkitektur",

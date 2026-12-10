@@ -29,7 +29,17 @@ export function About() {
             <h2 className="mt-12 text-sm font-medium uppercase tracking-[0.2em] text-foreground">
               {about.educationTitle}
             </h2>
-            <ul className="mt-5 space-y-6">
+            <div className="mt-5 rounded-md border border-border p-4">
+              <h3 className="text-base font-medium text-foreground">
+                {about.school.name}
+              </h3>
+              <p className="mt-1 text-sm text-muted">
+                {about.school.program} · {about.school.years}
+              </p>
+              <p className="mt-1 text-sm text-accent">{about.school.status}</p>
+            </div>
+
+            <ul className="mt-6 space-y-6">
               {about.education.map((item) => (
                 <li key={item.title}>
                   <h3 className="text-base font-medium text-foreground">
